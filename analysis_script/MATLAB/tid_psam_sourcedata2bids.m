@@ -61,6 +61,7 @@ dataset_description_json.License = 'CC0';
 dataset_description_json.Authors = {'Tim Dreßler', 'Andrea Hildebrandt', 'Stefan Debener'};
 dataset_description_json.EthicsApprovals = {'Approved under Drs.EK/2025/027 by Kommission für Forschungsfolgenabschätzung und Ethik University of Oldenburg'};
 dataset_description_json.Funding = {'tba'};
+dataset_description_json.GeneratedBy = {struct('Name', 'tid_psam_sourcedata2bids.m', 'CodeURL', 'https://github.com/timdressler/psam')}; % Cell array so jsonencode writes a JSON array (required by BIDS, also for a single entry)
 
 % Convert to json and write file
 dataset_description_json = jsonencode(dataset_description_json, 'PrettyPrint', true);
@@ -621,6 +622,9 @@ for subj = 1:length(dircont_subj)
     % Get subject ID (e.g., 'sub-95')
     subjID = dircont_subj(subj).name;
     dest_eeg_dir = fullfile(OUTPATH, subjID, 'eeg');
+    % Load EEG header only (needed for the recording duration)
+    bids_basename = sprintf('%s_task-%s_eeg', subjID, TASKNAME);
+    EEG = pop_loadset('filepath', dest_eeg_dir, 'filename', [bids_basename '.set'], 'loadmode', 'info');
     eeg_json = struct();
     % Core fields
     eeg_json.EEGReference = 'nose-tip';
@@ -646,10 +650,11 @@ for subj = 1:length(dircont_subj)
     eeg_json.EOGChannelCount = EOG_CHANS;
     eeg_json.TriggerChannelCount = TRIGGER_NCHANS;
     eeg_json.RecordingType = 'continuous';
+    eeg_json.RecordingDuration = EEG.pnts / EEG.srate; % Seconds
     % Further information
     eeg_json.ECGChannelCount = 0;
     eeg_json.EMGChannelCount = 0;
-    eeg_json.MISCChannelCount = 0;
+    eeg_json.MiscChannelCount = 0;
     eeg_json.CapManufacturersModelName = 'EasyCap';
     eeg_json.InstitutionAddress = 'n/a';
     eeg_json.DeviceSerialNumber = 'n/a';
