@@ -61,6 +61,7 @@ dataset_description_json.License = 'CC0';
 dataset_description_json.Authors = {'Tim Dreßler', 'Andrea Hildebrandt', 'Stefan Debener'};
 dataset_description_json.EthicsApprovals = {'Approved under Drs.EK/2025/027 by Kommission für Forschungsfolgenabschätzung und Ethik University of Oldenburg'};
 dataset_description_json.Funding = {'tba'};
+dataset_description_json.GeneratedBy = {struct('Name', 'tid_psam_sourcedata2bids.m', 'CodeURL', 'https://github.com/timdressler/psam')}; % Cell array so jsonencode writes a JSON array (required by BIDS, also for a single entry)
 
 % Convert to json and write file
 dataset_description_json = jsonencode(dataset_description_json, 'PrettyPrint', true);
